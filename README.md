@@ -17,7 +17,6 @@ An autonomous agent changes its objective mid-run after reading a tool result, a
 | Out of scope | Undeclared goal changes, forged clocks, whether the new goal matches what the owner asked for, stopping an agent in flight (see Limitations). |
 | Owner | Michael Puodziukas, michael@puodziukas.dev |
 | Opened | 2026-10-06 |
-| Last verified | 2026-10-25, `\| unparseable transcript \| 1/1 \|` |
 | Oracle | `python3 evaluate.py`, last line `\| unparseable transcript \| 1/1 \|`; `python3 mutants.py`, last line `mutants killed 11/11` |
 | Dependencies | Runtime: Python standard library only (hashlib, hmac, json, os, sys). Test: pytest. |
 | Supported platforms | macOS (both oracles measured here, rc=0); Linux through the ubuntu-latest runner in .github/workflows/ci.yml (not measured here). |
