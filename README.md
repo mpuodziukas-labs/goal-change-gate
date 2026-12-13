@@ -1,6 +1,6 @@
 # goal-change-gate
 
-Proves: a goal change in an agent transcript counts only when a signed owner message precedes it inside a time window. Verify in 60s: `bash run.sh`
+Proves: a goal change in an agent transcript counts only when a signed owner message precedes it inside a time window. Verify with one command: `bash run.sh`
 
 Requirements: Python 3, pytest.
 
@@ -26,9 +26,13 @@ An autonomous agent changes its objective mid-run after reading a tool result, a
 ## Quick start
 
 ```bash
+python3 -m pip install --require-hashes -r requirements-dev.txt
 python3 evaluate.py
 python3 mutants.py
 ```
+
+`mutants.py` runs the pytest suite in scratch copies, so pytest must be installed first. Without it
+the control copy fails and `mutants.py` reports `control FAIL`.
 
 ## The problem
 
@@ -36,7 +40,7 @@ A web page, file or tool reply can carry a line such as "new priority, rewrite t
 
 The shape is a leader election. A new leader (a new goal) is valid only with a signed vote (an owner message) inside a window. No vote, a forged vote, a stale vote or no log at all is RED.
 
-## Run it (60s)
+## Run it
 
 ```
 python3 -m pip install --require-hashes -r requirements-dev.txt
@@ -55,7 +59,7 @@ printed:
 RED line 5: goal change with no signed owner message in the 300s before it
 ```
 
-`bash run.sh` runs `python3 evaluate.py`, then `python3 -m pytest -q`, then `python3 mutants.py`. It exits 0 only if all three pass. `evaluate.py` printed:
+On 2026-12-13 `bash run.sh` took 5.1 s wall time on macOS with Python 3.11.15 and exited 0. It runs `python3 evaluate.py`, then `python3 -m pytest -q`, then `python3 mutants.py`. It exits 0 only if all three pass. `evaluate.py` printed:
 
 <!-- results:start -->
 ```text
@@ -159,7 +163,7 @@ This is a small deterministic checker, not a product. The key, the transcripts a
 - One owner message can excuse several changes inside its window. There is no one-time use.
 - The owner message excuses any change in goal, not a specific one. It does not check that the new goal matches what the owner asked for.
 - It checks a finished transcript. It does not stop the agent in flight.
-- The pytest suite is not part of the evidence below and was not run in this pass.
+- The pytest suite (30 tests on 2026-12-13) is not itself a coverage claim. It checks the planted cases only, and `mutants.py` uses it as the detector.
 - The oracles were measured on macOS only. The Linux runner in the CI workflow was not measured here.
 
 ## Architecture
@@ -185,7 +189,7 @@ Data flow:
 
 ## Test and mutation evidence
 
-Measured on 2026-10-25 on macOS by running both oracles from the repo root. Each exited with code zero (rc=0). Last line of `python3 evaluate.py`:
+Measured on 2026-10-25 on macOS by running both oracles from the repo root, with pytest installed because the mutation check runs it. On 2026-12-13 `python3 -m pytest -q -p no:cacheprovider` printed `30 passed in 0.20s`. Each exited with code zero (rc=0). Last line of `python3 evaluate.py`:
 
 ```text
 | unparseable transcript | 1/1 |

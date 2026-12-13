@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-13
+- docs: quick start installs pytest, measured run time replaces the 60s claim, pytest limitation corrected
 - build: Makefile install hint points at the hash-locked requirements file
 - docs: README install line uses the hash-locked requirements file (--require-hashes)
 
