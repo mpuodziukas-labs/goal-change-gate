@@ -39,7 +39,7 @@ The shape is a leader election. A new leader (a new goal) is valid only with a s
 ## Run it (60s)
 
 ```
-python3 -m pip install pytest
+python3 -m pip install --require-hashes -r requirements-dev.txt
 bash run.sh
 ```
 
