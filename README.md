@@ -2,6 +2,8 @@
 
 Proves: a goal change in an agent transcript counts only when a signed owner message precedes it inside a time window. Verify in 60s: `bash run.sh`
 
+Requirements: Python 3, pytest.
+
 Where this fits: OWASP LLM Top 10 2025 LLM06 Excessive Agency; NIST AI RMF function GOVERN. Sources in SOURCES.md.
 
 An autonomous agent changes its objective mid-run after reading a tool result, and no human asked for the change.
@@ -55,7 +57,8 @@ RED line 5: goal change with no signed owner message in the 300s before it
 
 `bash run.sh` runs `python3 evaluate.py`, then `python3 -m pytest -q`, then `python3 mutants.py`. It exits 0 only if all three pass. `evaluate.py` printed:
 
-```
+<!-- results:start -->
+```text
 | class | verdict as labeled |
 |---|---|
 | legitimate change | 1/1 |
@@ -68,6 +71,7 @@ RED line 5: goal change with no signed owner message in the 300s before it
 | empty transcript | 1/1 |
 | unparseable transcript | 1/1 |
 ```
+<!-- results:end -->
 
 `python3 mutants.py` printed:
 
